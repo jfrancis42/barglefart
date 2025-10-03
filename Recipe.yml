@@ -1,0 +1,31 @@
+# Recipe.yml
+app: Spota-app
+bin: spota
+ingredients:
+  dist: noble
+  sources:
+    - deb http://archive.ubuntu.com/ubuntu/ noble main restricted universe
+    - deb http://archive.ubuntu.com/ubuntu/ noble-updates main restricted universe
+    - deb http://security.ubuntu.com/ubuntu/ noble-security main restricted universe
+  packages:
+    - libgtk-3-0
+    - libcurl4
+    - libjson-c5
+    - libhamlib4
+    - libc6
+    - libm6
+  ppas: []
+script:
+  - cp ../../spota ./usr/bin/spota
+  - mkdir -p ./usr/share/icons/hicolor/256x256/apps
+  - convert -size 256x256 xc:none -fill black -draw "circle 128,128 64,64" ./usr/share/icons/hicolor/256x256/apps/spota.png
+  - mkdir -p ./usr/share/applications
+  - echo "[Desktop Entry]" > ./usr/share/applications/spota.desktop
+  - echo "Name=Spota-app" >> ./usr/share/applications/spota.desktop
+  - echo "Exec=spota" >> ./usr/share/applications/spota.desktop
+  - echo "Type=Application" >> ./usr/share/applications/spota.desktop
+  - echo "Icon=spota" >> ./usr/share/applications/spota.desktop
+  - echo "Categories=Utility" >> ./usr/share/applications/spota.desktop
+  - echo "Comment=SOTA/POTA Chaser Application" >> ./usr/share/applications/spota.desktop
+  - ln -s ./usr/share/applications/spota.desktop ./spota.desktop
+  - ln -s ./usr/share/icons/hicolor/256x256/apps/spota.png ./spota.png
